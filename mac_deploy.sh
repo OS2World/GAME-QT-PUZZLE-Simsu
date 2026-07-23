@@ -2,7 +2,7 @@
 
 APP='Simsu'
 BUNDLE="$APP.app"
-VERSION='1.4.7'
+VERSION='1.4.8'
 
 # Locate deployment script
 BIN_DIR=$(pwd)

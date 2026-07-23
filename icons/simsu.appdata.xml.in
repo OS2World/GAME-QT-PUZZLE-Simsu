@@ -41,6 +41,15 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.4.8" date="2026-07-23">
+      <description>
+        <ul>
+          <li>FIXED: The status message did not handle DPI changes</li>
+          <li>Document policy prohibiting the use of AI</li>
+          <li>Use strict mode to disable unsafe Qt APIs</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.7" date="2026-02-10">
       <description>
         <ul>

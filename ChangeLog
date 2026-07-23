@@ -1,3 +1,9 @@
+1.4.8
+-----
+* FIXED: The status message did not handle DPI changes.
+* Document policy prohibiting the use of AI.
+* Use strict mode to disable unsafe Qt APIs.
+
 1.4.7
 -----
 * Replaced shadowed variable names.
