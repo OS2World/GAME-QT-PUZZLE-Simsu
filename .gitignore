@@ -3,3 +3,16 @@ build
 simsu
 *.qm
 *~
+
+# OS/2 build output
+*.obj
+*.exe
+*.log
+*.qm
+moc_*
+qrc_*
+local.cmd
+run_test.cmd
+dist/
+gamedata/*/words
+gamedata/*/dice

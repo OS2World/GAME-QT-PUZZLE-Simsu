@@ -1,0 +1,82 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake and CMake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -Isrc -I$(QT)/include -I$(QT)/include/QtPrintSupport -I$(QT)/include/QtConcurrent -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -DQT_NO_KEYWORDS -DVERSIONSTR=\"1.4.8\" -DSIMSU_DATADIR=\".\"
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = -L$(QT)/lib -lQt6PrintSupport_dll -lQt6Concurrent_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx $(EXTRA_LIBS)
+OBJS = board.obj cell.obj frame.obj locale_dialog.obj move.obj main.obj new_game_page.obj puzzle.obj solver_dlx.obj solver_logic.obj square.obj window.obj moc_board.obj moc_locale_dialog.obj moc_new_game_page.obj moc_puzzle.obj moc_window.obj qrc_images.obj qrc_symmetry.obj qrc_icon.obj
+
+all: simsu.exe translations-qm
+
+simsu.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+translations-qm:
+	@for f in translations/*.ts; do $(QT)/bin/lrelease.exe -silent $$f -qm $${f%.ts}.qm; done
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+board.obj: src/board.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+cell.obj: src/cell.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+frame.obj: src/frame.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+locale_dialog.obj: src/locale_dialog.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+move.obj: src/move.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: src/main.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+new_game_page.obj: src/new_game_page.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+puzzle.obj: src/puzzle.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+solver_dlx.obj: src/solver_dlx.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+solver_logic.obj: src/solver_logic.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+square.obj: src/square.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+window.obj: src/window.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+moc_board.cpp: src/board.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_locale_dialog.cpp: src/locale_dialog.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_new_game_page.cpp: src/new_game_page.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_puzzle.cpp: src/puzzle.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_window.cpp: src/window.h
+	$(QT)/bin/moc.exe $< -o $@
+
+qrc_images.cpp: icons/images.qrc
+	$(QT)/bin/rcc.exe -name images $< -o $@
+
+qrc_symmetry.cpp: symmetry/symmetry.qrc
+	$(QT)/bin/rcc.exe -name symmetry $< -o $@
+
+qrc_icon.cpp: icons/icon.qrc
+	$(QT)/bin/rcc.exe -name icon $< -o $@

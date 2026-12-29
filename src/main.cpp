@@ -4,6 +4,7 @@
 	SPDX-License-Identifier: GPL-3.0-or-later
 */
 
+#include "os2keys.h"
 #include "locale_dialog.h"
 #include "window.h"
 
@@ -23,6 +24,7 @@
 int main(int argc, char** argv)
 {
 	QApplication app(argc, argv);
+	new Os2Keys(&app);
 	app.setApplicationName("Simsu");
 	app.setApplicationVersion(VERSIONSTR);
 	app.setApplicationDisplayName(Window::tr("Simsu"));
